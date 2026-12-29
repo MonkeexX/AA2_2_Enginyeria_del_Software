@@ -20,6 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\AABB.cpp" />
+    <ClCompile Include="source\Apple.cpp" />
     <ClCompile Include="source\ColorBackground .cpp" />
     <ClCompile Include="source\ColorReflexGame.cpp" />
     <ClCompile Include="source\FlapGame.cpp" />
@@ -29,6 +30,8 @@
     <ClCompile Include="source\Gameplay.cpp" />
     <ClCompile Include="source\HighScoreManager.cpp" />
     <ClCompile Include="source\InputManager.cpp" />
+    <ClCompile Include="source\Knife.cpp" />
+    <ClCompile Include="source\KnifeThrowGame.cpp" />
     <ClCompile Include="source\LevelLoader.cpp" />
     <ClCompile Include="source\Main.cpp" />
     <ClCompile Include="source\MainMenu.cpp" />
@@ -38,12 +41,14 @@
     <ClCompile Include="source\Ranking.cpp" />
     <ClCompile Include="source\RenderManager.cpp" />
     <ClCompile Include="source\RigidBody.cpp" />
+    <ClCompile Include="source\RotatingLog.cpp" />
     <ClCompile Include="source\SplashScreen.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="source\AABB.h" />
     <ClInclude Include="source\AnimatedImageObject.h" />
     <ClInclude Include="source\AnimatedImageRenderer.h" />
+    <ClInclude Include="source\Apple.h" />
     <ClInclude Include="source\ColorBackground.h" />
     <ClInclude Include="source\ColorReflexGame.h" />
     <ClInclude Include="source\FlapGame.h" />
@@ -56,6 +61,8 @@
     <ClInclude Include="source\ImageObject.h" />
     <ClInclude Include="source\ImageRenderer.h" />
     <ClInclude Include="source\InputManager.h" />
+    <ClInclude Include="source\Knife.h" />
+    <ClInclude Include="source\KnifeThrowGame.h" />
     <ClInclude Include="source\LevelLoader.h" />
     <ClInclude Include="source\MainMenu.h" />
     <ClInclude Include="source\MiniGame.h" />
@@ -66,6 +73,7 @@
     <ClInclude Include="source\Renderer.h" />
     <ClInclude Include="source\RenderManager.h" />
     <ClInclude Include="source\RigidBody.h" />
+    <ClInclude Include="source\RotatingLog.h" />
     <ClInclude Include="source\Scene.h" />
     <ClInclude Include="source\SceneManager.h" />
     <ClInclude Include="source\SplashScreen.h" />
