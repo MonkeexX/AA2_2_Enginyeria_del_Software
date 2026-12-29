@@ -1,7 +1,9 @@
+#pragma once
+
 #include "GameState.h"
 #include <string>
 
-class Minigame
+class MiniGame
 {
 protected:
 	float score;
@@ -12,16 +14,23 @@ protected:
 	int seconds, minutes;
 
 public:
-	Minigame();
-	~Minigame();
-	void Start();
-	void Update();
+	MiniGame();
+	virtual ~MiniGame();
+
+	virtual void Start();
+	virtual void Update();
+
+	void Pause();
 	void Resume();
 	void Finish();
+
 	void AddScore(float points);
-	float GetScore();
-	GameState GetState();
-	void UpdateHUD();
+	float GetScore() const;
+
+	GameState GetState() const;
+
+	virtual void UpdateHUD();
+
 	void AddSeconds();
 	void AddMinute();
 	void ResetSeconds();

@@ -13,9 +13,9 @@ void Game::Init()
 	PM->Init();
 
 	//Aquí la càrrega de tots els recursos del joc
-	RM->LoadTexture("resources/xd.png");
+	/*RM->LoadTexture("resources/xd.png");
 	RM->LoadTexture("resources/link_w1020_h107_f10.png");
-	RM->LoadFont("resources/fonts/hyperspace.ttf");
+	RM->LoadFont("resources/fonts/hyperspace.ttf");*/
 
 	//Aquí la càrrega de totes les escenes
 	assert(SM.AddScene("Gameplay", new Gameplay()));

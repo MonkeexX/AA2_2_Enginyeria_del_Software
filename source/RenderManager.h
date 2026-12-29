@@ -15,8 +15,8 @@ public:
 		return &instance;
 	}
 
-	const unsigned int WINDOW_WIDTH = 1360;
-	const unsigned int WINDOW_HEIGHT = 768;
+	const unsigned int WINDOW_WIDTH = 564;
+	const unsigned int WINDOW_HEIGHT = 1000;
 
 	void Init();
 	void Release();

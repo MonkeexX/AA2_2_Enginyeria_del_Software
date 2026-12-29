@@ -30,9 +30,9 @@ void RenderManager::InitSDL()
 void RenderManager::CreateWindowAndRenderer()
 {
 	if (!SDL_CreateWindowAndRenderer(
-		"Test",
+		"Playus",
 		WINDOW_WIDTH, WINDOW_HEIGHT,
-		SDL_WINDOW_RESIZABLE,
+		0,
 		&_window,
 		&_renderer
 	))

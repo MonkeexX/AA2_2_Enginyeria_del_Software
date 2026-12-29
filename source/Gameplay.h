@@ -7,13 +7,14 @@
 #include "TestPlayer.h"
 #include "TestAnimObject.h"
 #include "TextObject.h"
+#include "ColorReflexGame.h"
 
 class MiniGame;
 class HUD;
 
 class Gameplay : public Scene
 {
-	MiniGame* activeMinigame;
+	ColorReflexGame* activeMinigame = nullptr;
 	HUD* hud;
 
 	void SaveScore();
@@ -22,16 +23,11 @@ class Gameplay : public Scene
 public:
 	Gameplay() = default;
 
-	void OnEnter() override
-	{
-		//_objects.push_back(new TestPlayer());
-		_objects.push_back(new TestAnimObject());
-		_ui.push_back(new TextObject("Hola"));
-	}
+	void OnEnter() override;
 
-	void OnExit() override { Scene::OnExit(); }
+	void OnExit() override;
 	
-	void Update() override { Scene::Update(); }
+	void Update() override;
 
-	void Render() override { Scene::Render(); }
+	void Render() override;
 };
