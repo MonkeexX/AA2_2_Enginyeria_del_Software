@@ -28,7 +28,7 @@ private:
 	PhysicsManager& operator=(const PhysicsManager&) = delete;
 	~PhysicsManager() { }
 
-	b2WorldId _worldId;
+	b2WorldId _worldId = b2_nullWorldId;
 	float _timeStep = 1.0f / 60.0f;	//60 FPS
 	int _subStepCount = 4;
 };

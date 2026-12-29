@@ -199,13 +199,13 @@ xcopy /d /y "$(SolutionDir)\resources\*.*" "$(TargetDir)\resources\"</Command>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)\dependencies\SDL_3.2.22\include;$(SolutionDir)\dependencies\SDL_image_3.2.4\include;$(SolutionDir)\dependencies\SDL_mixer_2.8.1_compatible\include;$(SolutionDir)\dependencies\SDL_ttf-3.2.2\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)\dependencies\SDL_3.2.22\include;$(SolutionDir)\dependencies\SDL_image_3.2.4\include;$(SolutionDir)\dependencies\SDL_mixer_2.8.1_compatible\include;$(SolutionDir)\dependencies\SDL_ttf-3.2.2\include;$(SolutionDir)\dependencies\box2d-3.2.0\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(SolutionDir)\dependencies\SDL_3.2.22\lib\$(PlatformTarget);$(SolutionDir)\dependencies\SDL_image_3.2.4\lib\$(PlatformTarget);$(SolutionDir)\dependencies\SDL_mixer_2.8.1_compatible\lib\$(PlatformTarget);$(SolutionDir)\dependencies\SDL_ttf-3.2.2\lib\$(PlatformTarget);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>SDL3.lib;SDL3_image.lib;SDL3_ttf.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)\dependencies\box2d-3.2.0\build\src\Debug;$(SolutionDir)\dependencies\SDL_3.2.22\lib\$(PlatformTarget);$(SolutionDir)\dependencies\SDL_image_3.2.4\lib\$(PlatformTarget);$(SolutionDir)\dependencies\SDL_mixer_2.8.1_compatible\lib\$(PlatformTarget);$(SolutionDir)\dependencies\SDL_ttf-3.2.2\lib\$(PlatformTarget);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>SDL3.lib;SDL3_image.lib;SDL3_ttf.lib;box2dd.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Command>xcopy /d /y "$(SolutionDir)\dependencies\SDL_3.2.22\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"

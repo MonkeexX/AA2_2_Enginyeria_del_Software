@@ -9,7 +9,7 @@ public:
 			10, 10, 102.f, 107.f, true)
 	{
 		//Posició random en tota la finestra
-		Vector2 randomPosition = Vector2(rand() % RM->WINDOW_WIDTH, rand() % RM->WINDOW_HEIGHT);
+		Vector2 randomPosition = Vector2(static_cast<float>(rand() % RM->WINDOW_WIDTH), static_cast<float>(rand() % RM->WINDOW_HEIGHT));
 
 		_transform->position = randomPosition;
 		_transform->scale = Vector2(1.5f, 1.5f);

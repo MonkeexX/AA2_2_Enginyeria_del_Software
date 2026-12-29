@@ -31,7 +31,7 @@ public:
 	virtual void Update()
 	{
 		//1) Destruir
-		for (int i = _objects.size() - 1; i >= 0; i--)
+		for (int i = static_cast<int>(_objects.size()) - 1; i >= 0; i--)
 		{
 			if (_objects[i]->IsPendingDestroy())
 			{
@@ -40,7 +40,7 @@ public:
 			}
 		}
 
-		for (int i = _ui.size() - 1; i >= 0; i--)
+		for (int i = static_cast<int>(_ui.size()) - 1; i >= 0; i--)
 		{
 			if (_ui[i]->IsPendingDestroy())
 			{
@@ -58,7 +58,7 @@ public:
 
 		//3) Comprovar col·lisions
 		//3.1) Objectes de joc
-		int size = _objects.size();
+		int size = static_cast<int>(_objects.size());
 		for (int i = 0; i < size; i++)
 		{
 			for (int j = i + 1; j < size; j++)
@@ -71,7 +71,7 @@ public:
 		}
 
 		//3.2) UI
-		size = _ui.size();
+		size = static_cast<int>(_ui.size());
 		for (int i = 0; i < size; i++)
 		{
 			for (int j = i + 1; j < size; j++)

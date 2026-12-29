@@ -91,7 +91,7 @@ void RigidBody::AlignToAngle(float angleDegrees)
 {
 	b2Body_SetTransform(
 		_bodyId,
-		b2Vec2(_transform->position.x, _transform->position.y),
+		b2Pos{ _transform->position.x, _transform->position.y },
 		b2MakeRot(PM->ToRadians(angleDegrees))
 	);
 

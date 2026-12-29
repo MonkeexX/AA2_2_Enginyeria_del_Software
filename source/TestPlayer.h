@@ -9,7 +9,7 @@ public:
 	TestPlayer()
 		: ImageObject("resources/xd.png", Vector2(0.0f, 0.0f), Vector2(269.f, 270.f))
 	{
-		Vector2 randomPosition = Vector2(rand() % RM->WINDOW_WIDTH, rand() % RM->WINDOW_HEIGHT);
+		Vector2 randomPosition = Vector2(static_cast<float>(rand() % RM->WINDOW_WIDTH), static_cast<float>(rand() % RM->WINDOW_HEIGHT));
 		_transform->position = randomPosition;
 		_transform->rotation = 0.f;
 		_transform->scale = Vector2(1.f, 1.f);
@@ -23,13 +23,13 @@ public:
 			_physics->SetVelocity(b2Vec2());
 
 		else if (IM->GetEvent(SDLK_W, DOWN))
-			_physics->ApplyLinearImpulse(b2Vec2(0.f, -60000.f));
+			_physics->ApplyLinearImpulse(b2Vec2{ 0.f, -60000.f });
 		else if (IM->GetEvent(SDLK_A, DOWN))
-			_physics->ApplyLinearImpulse(b2Vec2(-60000.f, 0.f));
+			_physics->ApplyLinearImpulse(b2Vec2{ -60000.f, 0.f });
 		else if (IM->GetEvent(SDLK_S, DOWN))
-			_physics->ApplyLinearImpulse(b2Vec2(0.f, 60000.f));
+			_physics->ApplyLinearImpulse(b2Vec2{ 0.f, 60000.f });
 		else if (IM->GetEvent(SDLK_D, DOWN))
-			_physics->ApplyLinearImpulse(b2Vec2(60000.f, 0.f));
+			_physics->ApplyLinearImpulse(b2Vec2{ 60000.f, 0.f });
 
 		else if (IM->GetEvent(SDLK_R, UP) || IM->GetEvent(SDLK_T, UP))
 			_physics->SetAngularVelocity(0.0f);

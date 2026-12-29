@@ -8,6 +8,9 @@
 #include "TestAnimObject.h"
 #include "TextObject.h"
 
+class MiniGame;
+class HUD;
+
 class Gameplay : public Scene
 {
 	MiniGame* activeMinigame;
