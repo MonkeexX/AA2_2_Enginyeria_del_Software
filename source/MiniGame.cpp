@@ -30,13 +30,13 @@ void MiniGame::Update()
 void MiniGame::Pause()
 {
 	if (state == GameState::GAMEPLAY)
-		state == GameState::PAUSE;
+		state = GameState::PAUSE;
 }
 
 void MiniGame::Resume()
 {
 	if (state == GameState::PAUSE)
-		state == GameState::GAMEPLAY;
+		state = GameState::GAMEPLAY;
 }
 
 void MiniGame::Finish()
