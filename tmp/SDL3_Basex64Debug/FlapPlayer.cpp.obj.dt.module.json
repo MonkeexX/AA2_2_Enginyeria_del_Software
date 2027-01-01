@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "C:\\Users\\gerar\\Desktop\\Universitat\\AA1_Kinematics\\AA2_2_Enginyeria_del_Software\\tmp\\SDL3_Basex64Debug\\FlapPlayer.cpp.obj.dt.obj",
+            "outputs": [
+                "C:\\Users\\gerar\\Desktop\\Universitat\\AA1_Kinematics\\AA2_2_Enginyeria_del_Software\\tmp\\SDL3_Basex64Debug\\FlapPlayer.cpp.obj.dt.module.json",
+                "C:\\Users\\gerar\\Desktop\\Universitat\\AA1_Kinematics\\AA2_2_Enginyeria_del_Software\\tmp\\SDL3_Basex64Debug\\FlapPlayer.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

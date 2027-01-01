@@ -1,20 +1,24 @@
+#pragma once
 #include "MiniGame.h"
 #include "FlapPlayer.h"
 #include "FlapObstacle.h"
 #include "ObstacleSpawn.h"
+#include <SDL3/SDL.h>
 #include <vector>
 
-class FlapGame : public Minigame
+class FlapGame : public MiniGame
 {
-	float difficulty;
-	int obstaclesPassed;
 	FlapPlayer player;
 	std::vector<FlapObstacle> obstacles;
-	ObstacleSpawner Spawner;
+	ObstacleSpawner spawner;
+	Uint64 lastTime = 0;
+	bool started = false;
+
+	void UpdateObstacles(float dt);
+	void CheckGameOver();
 
 public:
-	void Update();
-	void SpawnObstacle();
-	void CheckGameOver();
-	void UpdateHUD();
+	void Start() override;
+	void Update() override;
+	void Render() override;
 };

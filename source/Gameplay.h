@@ -8,14 +8,14 @@
 #include "TestAnimObject.h"
 #include "TextObject.h"
 #include "ColorReflexGame.h"
+#include "FlapGame.h"
 
-class MiniGame;
 class HUD;
 
 class Gameplay : public Scene
 {
-	ColorReflexGame* activeMinigame = nullptr;
-	HUD* hud;
+	MiniGame* activeMinigame = nullptr;
+	HUD* hud = nullptr;
 
 	void SaveScore();
 	void LoadLevelFromFile(std::string path);
