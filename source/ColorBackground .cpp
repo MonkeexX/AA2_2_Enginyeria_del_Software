@@ -1,6 +1,7 @@
 #include "ColorBackground.h"
 #include "RenderManager.h"
 #include "ColorReflexGame.h"
+#include <cstdlib>
 
 ColorBackground::ColorBackground()
 {
@@ -10,8 +11,30 @@ ColorBackground::ColorBackground()
 
 void ColorBackground::ChangeColor()
 {
-    // Color de reacción: verde.
-    color = { 40, 200, 80, 255 };
+    int r, g, b;
+    int brightness;
+
+    do
+    {
+        r = std::rand() % 256;
+        g = std::rand() % 256;
+        b = std::rand() % 256;
+
+        // Calculamos la luminosidad aproximada del color.
+        brightness = static_cast<int>(
+            0.2126 * r +
+            0.7152 * g +
+            0.0722 * b
+            );
+
+    } while (brightness < 35 || brightness > 115);
+
+    color = {
+        static_cast<Uint8>(r),
+        static_cast<Uint8>(g),
+        static_cast<Uint8>(b),
+        255
+    };
 }
 
 void ColorBackground::ResetColor()

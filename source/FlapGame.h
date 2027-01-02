@@ -13,6 +13,8 @@ class FlapGame : public MiniGame
 	ObstacleSpawner spawner;
 	Uint64 lastTime = 0;
 	bool started = false;
+	Uint64 finishStartTime = 0;
+	int displayedScore = 0;
 
 	void UpdateObstacles(float dt);
 	void CheckGameOver();

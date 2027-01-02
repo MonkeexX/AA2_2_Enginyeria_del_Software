@@ -12,7 +12,8 @@ void Gameplay::LoadLevelFromFile(std::string path)
 
 void Gameplay::OnEnter()
 {
-	activeMinigame = new FlapGame();
+	activeMinigame = new ColorReflexGame();
+	//activeMinigame = new FlapGame();
 	activeMinigame->Start();
 }
 

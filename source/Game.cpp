@@ -5,6 +5,7 @@
 #include "PhysicsManager.h"
 #include "Gameplay.h"
 #include "Test.h"
+#include "Ranking.h"
 #include <cassert>
 
 void Game::Init()
@@ -19,6 +20,7 @@ void Game::Init()
 
 	//Aquí la càrrega de totes les escenes
 	assert(SM.AddScene("Gameplay", new Gameplay()));
+	assert(SM.AddScene("Ranking", new Ranking()));
 
 	assert(SM.InitFirstScene("Gameplay"));
 

@@ -3,9 +3,10 @@
 
 #include <cstdlib>
 
+
 void ColorReflexGame::StartNextRound()
 {
-	if (roundsCompleted >= 5)
+	if (roundsCompleted >= 10)
 	{
 		Finish();
 		return;
@@ -13,14 +14,15 @@ void ColorReflexGame::StartNextRound()
 
 	waitingTime = true;
 
-	// Espera aleatoria entre 1 y 3 segundos
-	waitTime = static_cast<float>(1000 + std::rand() % 2001);
+	// Espera aleatoria entre 1 y 5 segundos
+	waitTime = static_cast<float>(1000 + std::rand() % 4001);
 
-	elapsedTime = 0.0f; 
+	elapsedTime = 0.0f;
 	phaseStartTime = SDL_GetTicks();
 
 	background.ResetColor();
 }
+
 
 ColorReflexGame::ColorReflexGame()
 	: reactionTime(0.0f),
@@ -61,10 +63,7 @@ void ColorReflexGame::Update()
 
 	Uint64 currentTime = SDL_GetTicks();
 
-	bool currentClick = IM->GetLeftClick();
-
-	clickedThisFrame = currentClick && !previousClick;
-	previousClick = currentClick;
+	clickedThisFrame = IM->GetEvent(SDLK_SPACE, DOWN);
 
 	CheckReaction();
 

@@ -1,6 +1,7 @@
 #include "FlapGame.h"
 #include "InputManager.h"
 #include "RenderManager.h"
+#include "SceneManager.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -36,6 +37,31 @@ void FlapGame::Update()
 	// Provisional: R reinicia fins que tinguis la pantalla FINISH
 	if (state == GameState::FINISH && IM->GetEvent(SDLK_R, DOWN))
 		Start();
+
+
+	if (state == GameState::FINISH)
+	{
+		const SDL_FRect continueButton = {
+			150.f, 650.f, 264.f, 70.f
+		};
+
+		const float mouseX = IM->GetMouseX();
+		const float mouseY = IM->GetMouseY();
+
+		const bool hover =
+			mouseX >= continueButton.x &&
+			mouseX <= continueButton.x + continueButton.w &&
+			mouseY >= continueButton.y &&
+			mouseY <= continueButton.y + continueButton.h;
+
+		if (hover && IM->GetLeftClick())
+		{
+			SM.SetNextScene("Ranking");
+		}
+
+		return;
+	}
+
 
 	if (state != GameState::GAMEPLAY)
 		return;
@@ -75,6 +101,8 @@ void FlapGame::CheckGameOver()
 
 	if (bounds.y <= CEILING || bounds.y + bounds.h >= FLOOR)
 	{
+		finishStartTime = SDL_GetTicks();
+		displayedScore = 0;
 		Finish();
 		return;
 	}
@@ -83,6 +111,8 @@ void FlapGame::CheckGameOver()
 	{
 		if (obstacle.Collides(bounds))
 		{
+			finishStartTime = SDL_GetTicks();
+			displayedScore = 0;
 			Finish();
 			return;
 		}
@@ -92,7 +122,11 @@ void FlapGame::CheckGameOver()
 	}
 
 	if (GetScore() >= 30.f)
+	{
+		finishStartTime = SDL_GetTicks();
+		displayedScore = 0;
 		Finish();
+	}	
 }
 
 void FlapGame::Render()
@@ -117,4 +151,89 @@ void FlapGame::Render()
 	SDL_SetRenderScale(renderer, 8.f, 8.f);
 	SDL_RenderDebugTextFormat(renderer, 30.f, 8.f, "%d", static_cast<int>(GetScore()));
 	SDL_SetRenderScale(renderer, 1.f, 1.f);
+
+	if (state == GameState::FINISH)
+	{
+		// Calcular el progreso de la animación
+		const Uint64 elapsed = SDL_GetTicks() - finishStartTime;
+		const float progress = std::min(elapsed / 1000.f, 1.f);
+
+		// Actualizar la puntuación mostrada
+		displayedScore = static_cast<int>(GetScore() * progress);
+
+		// Activar transparencia
+		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+
+		// Oscurecer el escenario sin ocultarlo
+		SDL_SetRenderDrawColor(renderer, 0, 0, 0, 190);
+
+		const SDL_FRect overlay = {
+			0.f, 0.f,
+			static_cast<float>(RM->WINDOW_WIDTH),
+			static_cast<float>(RM->WINDOW_HEIGHT)
+		};
+
+		SDL_RenderFillRect(renderer, &overlay);
+
+		// Título GAME OVER
+		SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+		SDL_SetRenderScale(renderer, 5.f, 5.f);
+
+		SDL_RenderDebugTextFormat(
+			renderer,
+			12.f, 45.f,
+			"GAME OVER"
+		);
+
+		// Puntuación final
+		SDL_SetRenderScale(renderer, 3.f, 3.f);
+
+		SDL_RenderDebugTextFormat(
+			renderer,
+			17.f, 90.f,
+			"SCORE: %d",
+			displayedScore
+		);
+
+		// Botón CONTINUAR
+		const SDL_FRect continueButton = {
+			150.f, 650.f, 264.f, 70.f
+		};
+
+		// Comprobar si el ratón está encima
+		const float mouseX = IM->GetMouseX();
+		const float mouseY = IM->GetMouseY();
+
+		const bool hover =
+			mouseX >= continueButton.x &&
+			mouseX <= continueButton.x + continueButton.w &&
+			mouseY >= continueButton.y &&
+			mouseY <= continueButton.y + continueButton.h;
+
+		// Cambiar el color al pasar el ratón
+		if (hover)
+			SDL_SetRenderDrawColor(renderer, 180, 90, 220, 255);
+		else
+			SDL_SetRenderDrawColor(renderer, 110, 50, 160, 255);
+
+		SDL_SetRenderScale(renderer, 1.f, 1.f);
+
+		SDL_RenderFillRect(renderer, &continueButton);
+
+		// Texto del botón
+		SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+		SDL_SetRenderScale(renderer, 3.f, 3.f);
+
+		SDL_RenderDebugTextFormat(
+			renderer,
+			45.f, 222.f,
+			"CONTINUAR"
+		);
+
+		SDL_SetRenderScale(renderer, 1.f, 1.f);
+
+		// Restaurar configuración del renderer
+		SDL_SetRenderScale(renderer, 1.f, 1.f);
+		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_NONE);
+	}
 }
